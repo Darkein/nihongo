@@ -4,7 +4,7 @@ import Chevron from '../components/Chevron.vue'
 import Devoirs from '../components/Devoirs.vue'
 import EnTete from '../components/EnTete.vue'
 import JpText from '../components/JpText.vue'
-import { ACTIVITES, cartesDe, derniere, filigrane, lessons, numero, toutesLesCartes, type Categorie } from '../content/lessons'
+import { activitesDe, derniere, filigrane, lessons, numero, toutesLesCartes, type Categorie } from '../content/lessons'
 import { dateJaponaise } from '../content/date'
 import type { Lesson } from '../content/schema'
 import { lecture } from '../content/text'
@@ -64,7 +64,7 @@ const rattrapages = computed(() =>
   lessons
     .filter((l) => l !== derniere)
     .map((l) => {
-      const presentes = ACTIVITES.filter((a) => cartesDe(l).some((c) => c.categorie === a.type))
+      const presentes = activitesDe(l)
       const jamais = presentes
         .filter((a) => !progression.passages[`${l.id}/${a.type}`])
         .map((a) => ({
