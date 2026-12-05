@@ -83,9 +83,7 @@ function valider() {
     :audio="juste !== undefined && (!enRomaji || grand) ? exercice.reponses[0] : undefined"
     @action="valider"
   >
-    <template #aide>
-      {{ enRomaji ? 'Tape la lecture en lettres latines.' : 'Les particules は et を se tapent « wa » et « o », ー en doublant la voyelle (« miraa »), avec un macron (« mirā ») ou avec « - ».' }}
-    </template>
+    <template v-if="enRomaji" #aide>Tape la lecture en lettres latines.</template>
     <template v-if="enRomaji">{{ romaji(exercice.reponses[0]) }}</template>
     <JpText v-else :texte="exercice.reponses[0]" romaji />
   </Barre>
