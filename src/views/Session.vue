@@ -6,6 +6,7 @@ import Qcm from '../components/Qcm.vue'
 import Saisie from '../components/Saisie.vue'
 import Trace from '../components/Trace.vue'
 import Tuiles from '../components/Tuiles.vue'
+import { useEcranSession } from '../ecran'
 import {
   ACTIVITES,
   cartesDe,
@@ -23,6 +24,8 @@ import { enregistrer, noterPassage, noterTest, progression } from '../srs/store'
 
 const route = useRoute()
 const router = useRouter()
+const { questionSuivante } = useEcranSession()
+const defile = ref<HTMLElement>()
 const { mode, lecon, type } = route.query as Record<string, string | undefined>
 const lesson = lecon ? lessonParId(lecon) : undefined
 const estTest = type === 'minitest' || type === 'blanc'
@@ -98,9 +101,8 @@ function fini(juste: boolean) {
   if (juste) justes.value++
   // Seule la révision du jour fait avancer le planning : refaire une activité ou un test ne le dérègle pas.
   if (mode === 'jour') enregistrer(carte.value.id, juste)
+  questionSuivante(defile.value)
   index.value++
-  // Sur petit écran, on a défilé jusqu'à la correction : la question suivante doit repartir du haut.
-  window.scrollTo(0, 0)
   memoriser()
   if (index.value < cartes.length || !lesson) return
   if (estTest) noterTest(`${lesson.id}/${type}`, note.value)
@@ -127,36 +129,38 @@ function recommencer() {
     </header>
 
     <template v-if="carte">
-      <p class="ou">
-        <span>{{ etiquette }}</span>
-        <span>{{ justes }} juste{{ justes > 1 ? 's' : '' }} sur {{ index }}</span>
-      </p>
-      <p v-if="repriseA && index + 1 === repriseA" class="reprise">
-        Reprise à la question {{ repriseA }}. <button type="button" class="lien" @click="recommencer">Recommencer</button>
-      </p>
-      <section class="exercice" :key="index">
-        <Saisie
-          v-if="carte.genre === 'kana'"
-          :exercice="{ type: 'saisie', id: carte.id, question: carte.kana, attendu: 'romaji', reponses: [carte.kana] }"
-          grand
-          @fini="fini"
-        />
-        <Trace v-else-if="carte.genre === 'trace'" :kana="carte.kana" :rappel="!!progression.cartes[carte.id]" @fini="fini" />
-        <Saisie v-else-if="carte.genre === 'mot' && motEnExercice?.type === 'saisie'" :exercice="motEnExercice" @fini="fini" />
-        <Qcm v-else-if="carte.genre === 'mot' && motEnExercice?.type === 'qcm'" :exercice="motEnExercice" @fini="fini" />
-        <Flashcard
-          v-else-if="carte.genre === 'mot'"
-          :recto="carte.sens === 'jp-fr' ? carte.mot.jp : carte.mot.fr"
-          :verso="carte.sens === 'jp-fr' ? carte.mot.fr : carte.mot.jp"
-          :recto-jp="carte.sens === 'jp-fr'"
-          :verso-jp="carte.sens === 'fr-jp'"
-          :audio="carte.mot.jp"
-          @fini="fini"
-        />
-        <Qcm v-else-if="carte.exercice.type === 'qcm'" :exercice="carte.exercice" @fini="fini" />
-        <Tuiles v-else-if="carte.exercice.type === 'tuiles'" :exercice="carte.exercice" @fini="fini" />
-        <Saisie v-else :exercice="carte.exercice" :fiches="carte.lesson.fiches" @fini="fini" />
-      </section>
+      <div ref="defile" class="zone-exercice">
+        <p class="ou">
+          <span>{{ etiquette }}</span>
+        </p>
+        <p v-if="repriseA && index + 1 === repriseA" class="reprise">
+          Reprise à la question {{ repriseA }}. <button type="button" class="lien" @click="recommencer">Recommencer</button>
+        </p>
+        <section class="exercice" :key="index">
+          <Saisie
+            v-if="carte.genre === 'kana'"
+            :exercice="{ type: 'saisie', id: carte.id, question: carte.kana, attendu: 'romaji', reponses: [carte.kana] }"
+            grand
+            @fini="fini"
+          />
+          <Trace v-else-if="carte.genre === 'trace'" :kana="carte.kana" :rappel="!!progression.cartes[carte.id]" @fini="fini" />
+          <Saisie v-else-if="carte.genre === 'mot' && motEnExercice?.type === 'saisie'" :exercice="motEnExercice" @fini="fini" />
+          <Qcm v-else-if="carte.genre === 'mot' && motEnExercice?.type === 'qcm'" :exercice="motEnExercice" @fini="fini" />
+          <Flashcard
+            v-else-if="carte.genre === 'mot'"
+            :recto="carte.sens === 'jp-fr' ? carte.mot.jp : carte.mot.fr"
+            :verso="carte.sens === 'jp-fr' ? carte.mot.fr : carte.mot.jp"
+            :recto-jp="carte.sens === 'jp-fr'"
+            :verso-jp="carte.sens === 'fr-jp'"
+            :audio="carte.mot.jp"
+            @fini="fini"
+          />
+          <Qcm v-else-if="carte.exercice.type === 'qcm'" :exercice="carte.exercice" @fini="fini" />
+          <Tuiles v-else-if="carte.exercice.type === 'tuiles'" :exercice="carte.exercice" @fini="fini" />
+          <Saisie v-else :exercice="carte.exercice" :fiches="carte.lesson.fiches" @fini="fini" />
+        </section>
+      </div>
+      <footer class="pied-session"></footer>
     </template>
 
     <section v-else class="bilan">

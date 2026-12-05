@@ -33,7 +33,7 @@ onMounted(() => {
     bind(champ.value!, { IMEMode: true })
     champ.value!.addEventListener('input', corriger)
   }
-  champ.value!.focus()
+  champ.value!.focus({ preventScroll: true })
 })
 onBeforeUnmount(() => {
   if (!enRomaji) {
@@ -43,9 +43,16 @@ onBeforeUnmount(() => {
   }
 })
 
+// Réponse vérifiée : le champ ne bouge plus. Pas de readonly, qui ferait fermer le clavier mobile avant la question suivante.
+let fige = ''
+function figer() {
+  if (juste.value !== undefined) champ.value!.value = fige
+}
+
 function valider() {
   if (juste.value !== undefined) return emit('fini', juste.value)
-  if (champ.value!.value.trim()) juste.value = estJuste(champ.value!.value, props.exercice.reponses, enRomaji ? 'romaji' : 'kana')
+  fige = champ.value!.value
+  if (fige.trim()) juste.value = estJuste(fige, props.exercice.reponses, enRomaji ? 'romaji' : 'kana')
 }
 </script>
 
@@ -67,7 +74,9 @@ function valider() {
       ref="champ"
       class="saisie"
       type="text"
-      :readonly="juste !== undefined"
+      enterkeyhint="go"
+      :aria-readonly="juste !== undefined"
+      @input="figer"
       :placeholder="enRomaji ? 'rōmaji' : 'tape en rōmaji → かな'"
       aria-label="Ta réponse"
       autocomplete="off"

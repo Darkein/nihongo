@@ -3,11 +3,14 @@ import { computed, ref } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
 import Nombre from '../components/Nombre.vue'
 import { cleNiveau, maitrise, MODES, niveauParId, NIVEAUX, serie, suivant, type Mode } from '../content/nombres'
+import { useEcranSession } from '../ecran'
 import { noterTest, progression } from '../srs/store'
 
 const TAILLE = 10
 const route = useRoute()
 const router = useRouter()
+const { questionSuivante } = useEcranSession()
+const defile = ref<HTMLElement>()
 const niveau = niveauParId(String(route.query.niveau)) ?? NIVEAUX[0]
 const mode: Mode = MODES.find((m) => m.mode === route.query.mode)?.mode ?? 'ecrire'
 const nomMode = MODES.find((m) => m.mode === mode)!.nom
@@ -38,6 +41,7 @@ function fini(juste: boolean) {
   const q = question.value
   if (!q.reprise && juste) justes.value++
   if (!juste && !q.reprise) questions.value.push({ n: q.n, reprise: true })
+  questionSuivante(defile.value)
   index.value++
   if (index.value === questions.value.length) {
     noterTest(cle, justes.value)
@@ -60,14 +64,16 @@ const aller = (id: string) => router.replace(`/compter?niveau=${id}&mode=${mode}
     </header>
 
     <template v-if="!fin && question">
-      <p class="ou">
-        <span>{{ niveau.nom }}, {{ nomMode.toLowerCase() }}</span>
-        <span v-if="question.reprise">Deuxième essai</span>
-        <span v-else>{{ justes }} juste{{ justes > 1 ? 's' : '' }}</span>
-      </p>
-      <section :key="index" class="exercice">
-        <Nombre :n="question.n" :niveau="niveau" :mode="mode" @fini="fini" />
-      </section>
+      <div ref="defile" class="zone-exercice">
+        <p class="ou">
+          <span>{{ niveau.nom }}, {{ nomMode.toLowerCase() }}</span>
+          <span v-if="question.reprise">Deuxième essai</span>
+        </p>
+        <section :key="index" class="exercice">
+          <Nombre :n="question.n" :niveau="niveau" :mode="mode" @fini="fini" />
+        </section>
+      </div>
+      <footer class="pied-session"></footer>
     </template>
 
     <section v-else class="bilan">
