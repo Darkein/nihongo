@@ -2,7 +2,7 @@
 import { onBeforeUnmount, onMounted, ref } from 'vue'
 import { bind, unbind } from 'wanakana'
 import type { Exercice, Fiche } from '../content/schema'
-import { estJuste, romaji } from '../content/text'
+import { corrigerParticules, estJuste, romaji } from '../content/text'
 import Barre from './Barre.vue'
 import Fiches from './Fiches.vue'
 import JpText from './JpText.vue'
@@ -14,12 +14,28 @@ const enRomaji = props.exercice.type === 'saisie' && props.exercice.attendu === 
 const champ = ref<HTMLInputElement>()
 const juste = ref<boolean>()
 
+// Après la conversion de wanakana : わ tapé « wa » devient は là où la réponse attend la particule.
+function particules() {
+  const c = champ.value!
+  const corrige = corrigerParticules(c.value, props.exercice.reponses)
+  if (corrige === c.value) return
+  const [debut, fin] = [c.selectionStart, c.selectionEnd]
+  c.value = corrige
+  c.setSelectionRange(debut, fin)
+}
+
 onMounted(() => {
-  if (!enRomaji) bind(champ.value!, { IMEMode: true })
+  if (!enRomaji) {
+    bind(champ.value!, { IMEMode: true })
+    champ.value!.addEventListener('input', particules)
+  }
   champ.value!.focus()
 })
 onBeforeUnmount(() => {
-  if (!enRomaji) unbind(champ.value!)
+  if (!enRomaji) {
+    champ.value!.removeEventListener('input', particules)
+    unbind(champ.value!)
+  }
 })
 
 function valider() {
@@ -63,7 +79,7 @@ function valider() {
     @action="valider"
   >
     <template #aide>
-      {{ enRomaji ? 'Tape la lecture en lettres latines.' : 'La particule は se tape « wa » ou « ha », ー se tape « - ».' }}
+      {{ enRomaji ? 'Tape la lecture en lettres latines.' : 'Les particules は et を se tapent « wa » et « o », ー se tape « - ».' }}
     </template>
     <template v-if="enRomaji">{{ romaji(exercice.reponses[0]) }}</template>
     <JpText v-else :texte="exercice.reponses[0]" romaji />

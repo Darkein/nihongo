@@ -1,5 +1,5 @@
 import { expect, test } from 'vitest'
-import { aDire, estJuste, lecture, romaji, segments } from '../src/content/text.ts'
+import { aDire, corrigerParticules, estJuste, lecture, romaji, segments } from '../src/content/text.ts'
 
 test('le balisage furigana se découpe en segments', () => {
   expect(segments('ミラーさんは {会社員|かいしゃいん}です')).toEqual([
@@ -55,4 +55,16 @@ test('les particules は et を peuvent se taper comme elles se prononcent', () 
   expect(estJuste('watashiwa furansujindesu', reponses, 'romaji')).toBe(true)
   expect(estJuste('ほんおよみます', ['ほんを よみます'])).toBe(true)
   expect(estJuste('わな', ['はな'])).toBe(false)
+})
+
+test('la saisie réécrit わ et お en particules は et を quand la réponse les attend', () => {
+  const reponses = ['わたしは フランス{人|じん}です。']
+  expect(corrigerParticules('わたしわ', reponses)).toBe('わたしは')
+  expect(corrigerParticules('わたしわ ふらんすじんです', reponses)).toBe('わたしは ふらんすじんです')
+  expect(corrigerParticules('わ', reponses)).toBe('わ')
+  expect(corrigerParticules('あなたわ', reponses)).toBe('あなたわ')
+  expect(corrigerParticules('ほんお', ['ほんを よみます'])).toBe('ほんを')
+  expect(corrigerParticules('こんにちわ', ['こんにちは'])).toBe('こんにちは')
+  expect(corrigerParticules('わたし', ['わたしは がくせいです'])).toBe('わたし')
+  expect(corrigerParticules('w', reponses)).toBe('w')
 })
