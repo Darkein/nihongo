@@ -1,5 +1,5 @@
 import { expect, test } from 'vitest'
-import { aDire, corrigerParticules, estJuste, lecture, romaji, segments } from '../src/content/text.ts'
+import { aDire, corrigerSaisie, estJuste, lecture, romaji, segments } from '../src/content/text.ts'
 
 test('le balisage furigana se découpe en segments', () => {
   expect(segments('ミラーさんは {会社員|かいしゃいん}です')).toEqual([
@@ -59,12 +59,22 @@ test('les particules は et を peuvent se taper comme elles se prononcent', () 
 
 test('la saisie réécrit わ et お en particules は et を quand la réponse les attend', () => {
   const reponses = ['わたしは フランス{人|じん}です。']
-  expect(corrigerParticules('わたしわ', reponses)).toBe('わたしは')
-  expect(corrigerParticules('わたしわ ふらんすじんです', reponses)).toBe('わたしは ふらんすじんです')
-  expect(corrigerParticules('わ', reponses)).toBe('わ')
-  expect(corrigerParticules('あなたわ', reponses)).toBe('あなたわ')
-  expect(corrigerParticules('ほんお', ['ほんを よみます'])).toBe('ほんを')
-  expect(corrigerParticules('こんにちわ', ['こんにちは'])).toBe('こんにちは')
-  expect(corrigerParticules('わたし', ['わたしは がくせいです'])).toBe('わたし')
-  expect(corrigerParticules('w', reponses)).toBe('w')
+  expect(corrigerSaisie('わたしわ', reponses)).toBe('わたしは')
+  expect(corrigerSaisie('わたしわ ふらんすじんです', reponses)).toBe('わたしは ふらんすじんです')
+  expect(corrigerSaisie('わ', reponses)).toBe('わ')
+  expect(corrigerSaisie('あなたわ', reponses)).toBe('あなたわ')
+  expect(corrigerSaisie('ほんお', ['ほんを よみます'])).toBe('ほんを')
+  expect(corrigerSaisie('こんにちわ', ['こんにちは'])).toBe('こんにちは')
+  expect(corrigerSaisie('わたし', ['わたしは がくせいです'])).toBe('わたし')
+  expect(corrigerSaisie('w', reponses)).toBe('w')
+})
+
+test('la voyelle longue ー se tape aussi en doublant la voyelle', () => {
+  expect(estJuste('miraasanwa kaishaindesu', ['ミラーさんは かいしゃいんです。'])).toBe(true)
+  expect(estJuste('koohii', ['コーヒー'])).toBe(true)
+  expect(estJuste('kyuu', ['キュー'])).toBe(true)
+  expect(estJuste('koohi', ['コーヒー'])).toBe(false)
+  expect(corrigerSaisie('みらあさんわ', ['ミラーさんは かいしゃいんです。'])).toBe('みらーさんは')
+  expect(corrigerSaisie('こおひい', ['コーヒー'])).toBe('こーひー')
+  expect(corrigerSaisie('おかあさん', ['おかあさん'])).toBe('おかあさん')
 })

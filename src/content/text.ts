@@ -25,8 +25,18 @@ export const romaji = (s: string) => toRomaji(aDire(s).replace(/を/g, 'お'))
 
 const PONCTUATION = /[\s　。、．，,.?？!！…・「」]/g
 
+// ー se lit comme la voyelle qui le précède : ミラー = みらあ, ce qu'on tape « miraa ».
+export function allonger(s: string): string {
+  let sortie = ''
+  for (const c of s) {
+    const voyelle = c === 'ー' ? toRomaji(sortie.slice(-1)).slice(-1) : ''
+    sortie += 'aiueo'.includes(voyelle) && voyelle ? toHiragana(voyelle) : c
+  }
+  return sortie
+}
+
 export function normaliser(s: string): string {
-  return toHiragana(lecture(s), { convertLongVowelMark: false })
+  return allonger(toHiragana(lecture(s), { convertLongVowelMark: false }))
     .replace(PONCTUATION, '')
     .replace(/ではありません/g, 'じゃありません')
     .toLowerCase()
@@ -41,14 +51,14 @@ const commeOnLEntend = (r: string) => aDire(r).replace(/を/g, 'お')
 
 const enKana = (s: string) => toHiragana(s, { convertLongVowelMark: false }).replace(PONCTUATION, '')
 
-// Pendant la saisie, un わ ou un お tapé là où la réponse attend la particule は ou を est réécrit
-// en は ou を, tant que ce qui précède correspond à la réponse.
-export function corrigerParticules(saisie: string, reponses: string[]): string {
+// Pendant la saisie, ce qu'on tape comme on l'entend est réécrit comme la réponse l'écrit, tant que
+// ce qui précède lui correspond : わ et お deviennent les particules は et を, « miraa » devient みらー.
+export function corrigerSaisie(saisie: string, reponses: string[]): string {
   let meilleure = saisie
   let plusLoin = -1
   for (const r of reponses) {
     const ecrit = enKana(lecture(r))
-    const dit = enKana(commeOnLEntend(r))
+    const dit = allonger(enKana(commeOnLEntend(r)))
     if (ecrit.length !== dit.length) continue
     let k = 0
     let sortie = ''
