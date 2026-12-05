@@ -2,7 +2,7 @@
 import Chevron from '../components/Chevron.vue'
 import Devoirs from '../components/Devoirs.vue'
 import JpText from '../components/JpText.vue'
-import { ACTIVITES, devoirsDe, enTete, filigrane, lessonParId, vedette } from '../content/lessons'
+import { activitesDe, devoirsDe, enTete, filigrane, lessonParId, vedette } from '../content/lessons'
 import { avancement, etatTest, lienTest, passage } from '../srs/avancement'
 import { progression } from '../srs/store'
 
@@ -41,7 +41,7 @@ const TOUR = 2 * Math.PI * 26
 
     <h2>Apprentissage</h2>
     <div class="tuiles">
-      <RouterLink v-for="a in ACTIVITES" :key="a.type" class="tuile-etat" :class="{ fait: passage(lesson, a.type).dernier }" :to="lien(a.type)">
+      <RouterLink v-for="a in activitesDe(lesson)" :key="a.type" class="tuile-etat" :class="{ fait: passage(lesson, a.type).dernier }" :to="lien(a.type)">
         <span class="repere" aria-hidden="true">{{ a.repere }}</span>
         <b>{{ a.nom }}</b>
         <span class="ligne compte">

@@ -92,6 +92,25 @@
     { "type": "tuiles", "id": "tuiles-la-bas-horloge", "question": "Est-ce que cela, là-bas, est une horloge ?", "tuiles": ["あれは", "とけい", "ですか。"], "leurres": ["これは", "です。"] },
     { "type": "tuiles", "id": "tuiles-cela-sac", "question": "Cela (près de toi) est un sac.", "tuiles": ["それは", "かばん", "です。"], "leurres": ["これは", "かさ"] }
   ],
+  "miniTest": [
+    { "type": "saisie", "id": "mt-ecrire-kaban", "question": "Écris en hiragana : kaban", "reponses": ["かばん"] },
+    { "type": "saisie", "id": "mt-ecrire-enpitsu", "question": "Écris en hiragana : enpitsu", "reponses": ["えんぴつ"] },
+    { "type": "saisie", "id": "mt-ecrire-hon", "question": "Écris en hiragana : hon", "reponses": ["ほん"] },
+    { "type": "saisie", "id": "mt-ecrire-shinbun", "question": "Écris en hiragana : shinbun", "reponses": ["しんぶん"] },
+    { "type": "saisie", "id": "mt-ecrire-denwa", "question": "Écris en hiragana : denwa", "reponses": ["でんわ"] },
+    { "type": "saisie", "id": "mt-lire-sensei", "question": "Écris en rōmaji : せんせい", "attendu": "romaji", "reponses": ["せんせい"] },
+    { "type": "saisie", "id": "mt-lire-gakusei", "question": "Écris en rōmaji : がくせい", "attendu": "romaji", "reponses": ["がくせい"] },
+    { "type": "saisie", "id": "mt-lire-kaishain", "question": "Écris en rōmaji : かいしゃいん", "attendu": "romaji", "reponses": ["かいしゃいん"] },
+    { "type": "saisie", "id": "mt-lire-daigaku", "question": "Écris en rōmaji : だいがく", "attendu": "romaji", "reponses": ["だいがく"] },
+    { "type": "saisie", "id": "mt-lire-byoin", "question": "Écris en rōmaji : びょういん", "attendu": "romaji", "reponses": ["びょういん", "びょいん"] },
+    { "type": "saisie", "id": "mt-lire-ginko", "question": "Écris en rōmaji : ぎんこう", "attendu": "romaji", "reponses": ["ぎんこう", "ぎんこ"] },
+    { "type": "saisie", "id": "mt-lire-nihonjin", "question": "Écris en rōmaji : にほんじん", "attendu": "romaji", "reponses": ["にほんじん"] },
+    { "type": "saisie", "id": "mt-phrase", "question": "Écris la phrase en rōmaji, selon la prononciation orale : わたしは ふらんすじん です", "attendu": "romaji", "reponses": ["わたしわ ふらんすじんです"] },
+    { "type": "qcm", "id": "mt-shiritori-hon", "question": "Shiritori : chaque mot commence par la dernière syllabe du mot précédent. Pourquoi perd-on avec ほん ?", "choix": ["Le mot est trop court", "Le mot finit par ん : aucun mot ne commence par ん", "Le mot ne s'écrit pas en hiragana"], "reponse": 1 },
+    { "type": "qcm", "id": "mt-shiritori-namae", "question": "Shiritori : chaque mot commence par la dernière syllabe du mot précédent. かさ → さかな → なまえ →（　）→ つくえ", "choix": ["えんぴつ", "ぎんこう", "かぎ", "とけい", "りんご"], "reponse": 0 },
+    { "type": "qcm", "id": "mt-shiritori-kagi", "question": "Shiritori : chaque mot commence par la dernière syllabe du mot précédent. かぎ →（　）→ うみ → みみ", "choix": ["えんぴつ", "ぎんこう", "かぎ", "とけい", "りんご"], "reponse": 1 },
+    { "type": "qcm", "id": "mt-shiritori-noto", "question": "Shiritori : chaque mot commence par la dernière syllabe du mot précédent. ノート →（　）→ いぬ → ぬりえ", "choix": ["えんぴつ", "ぎんこう", "かぎ", "とけい", "りんご"], "reponse": 3 }
+  ],
   "prochainCours": {
     "annonce": ["Les petits kana comme っ ou ょ.", "Suite de la leçon 2."],
     "devoirs": [

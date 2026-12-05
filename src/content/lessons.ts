@@ -61,6 +61,9 @@ export function cartesDe(lesson: Lesson): Carte[] {
   ]
 }
 
+// Les activités qu'une leçon propose : une leçon sans nouveaux kana n'a ni lecture ni tracé.
+export const activitesDe = (lesson: Lesson) => ACTIVITES.filter((a) => cartesDe(lesson).some((c) => c.categorie === a.type))
+
 export function toutesLesCartes(): Carte[] {
   const vues = new Set<string>()
   return lessons.flatMap(cartesDe).filter((c) => !vues.has(c.id) && vues.add(c.id))

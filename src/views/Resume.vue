@@ -21,11 +21,13 @@ const lesson = lessonParId(props.id)
       </ul>
     </template>
 
-    <h2>Kana</h2>
-    <p class="calme">Touche un caractère pour le tracer.</p>
-    <div v-for="ligne in lesson.kana" :key="ligne" class="ligne-kana">
-      <RouterLink v-for="k in ligne" :key="k" class="kana" :to="`/tracer/${k}`">{{ k }}</RouterLink>
-    </div>
+    <template v-if="lesson.kana.length">
+      <h2>Kana</h2>
+      <p class="calme">Touche un caractère pour le tracer.</p>
+      <div v-for="ligne in lesson.kana" :key="ligne" class="ligne-kana">
+        <RouterLink v-for="k in ligne" :key="k" class="kana" :to="`/tracer/${k}`">{{ k }}</RouterLink>
+      </div>
+    </template>
 
     <h2>Vocabulaire</h2>
     <ul class="mots">

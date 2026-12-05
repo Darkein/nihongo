@@ -1,0 +1,131 @@
+{
+  "id": "cours-07",
+  "date": "2026-12-01",
+  "titre": "Petits kana (きゃ・っ), voyelles longues et particule の",
+  "vedette": "これは くるまの ほんです。",
+  "filigrane": "の",
+  "kana": [],
+  "resume": [
+    {
+      "titre": "Le rythme : la more (はく)",
+      "points": [
+        "En japonais, le rythme repose sur la more (はく / haku) : chaque unité dure exactement le même temps, comme un métronome.",
+        "パン = 2 temps (pa - n). きって = 3 temps (ki - [pause] - te)."
+      ]
+    },
+    {
+      "titre": "Les sons contractés (yōon) : きゃ・きゅ・きょ",
+      "points": [
+        "On ajoute un petit ゃ, ゅ ou ょ uniquement après les hiragana de la colonne en « i » : き・し・ち・に・ひ・み・り, ainsi que leurs formes avec tenten ou maru : ぎ・じ・び・ぴ.",
+        "Les deux caractères fusionnent pour former 1 seul temps.",
+        "Attention à la taille des caractères, le sens change complètement : びょういん (byōin = hôpital) et びよういん (biyōin = salon de coiffure).",
+        "On rencontre parfois ぢゃ・ぢゅ・ぢょ, ainsi que de petites voyelles (ぁ・ぃ・ぅ・ぇ・ぉ, comme dans ウィリアム William). Ces combinaisons servent principalement à transcrire les sons des mots d'origine étrangère (gairaigo)."
+      ]
+    },
+    {
+      "titre": "La consonne double (sokuon) : le petit っ",
+      "points": [
+        "Le petit っ ne se prononce pas « tsu » : il marque une pause silencieuse d'un temps (un petit blocage) avant la consonne suivante.",
+        "ざっし (zasshi = magazine), きって (kitte = timbre).",
+        "En écriture horizontale, il s'écrit en bas à gauche de la case, à environ un quart de la taille normale."
+      ]
+    },
+    {
+      "titre": "Les voyelles longues (chōon)",
+      "points": [
+        "En katakana, on utilise le trait d'allongement ー : コーヒー (kōhī) = 4 temps, チーズ (chīzu) = 3 temps.",
+        "En hiragana, on ajoute une voyelle (a, i, u, e, o) pour allonger le son d'un temps : おかあさん (okāsan) = 5 temps, おおきい (ōkii) = 4 temps."
+      ]
+    },
+    {
+      "titre": "La particule の : contenu, thème, catégorie",
+      "points": [
+        "[Nom 1] の [Nom 2] : l'ordre des mots est inversé par rapport au français (nom + de + nom). Le mot qui précise le thème se place en premier.",
+        "これは くるまの ほんです。 — C'est un livre de voiture / sur les voitures.",
+        "にほんごの ほん — un livre de japonais. コンピューターの ざっし — un magazine d'informatique.",
+        "La particule の pour la possession ([Personne] の [Objet]) sera vue au prochain cours."
+      ]
+    },
+    {
+      "titre": "La question à choix : 〜ですか、〜ですか。",
+      "points": [
+        "Cette structure sert à demander « C'est A ou B ? » lorsqu'on hésite entre deux possibilités.",
+        "これは ボールペンですか、シャープペンシルですか。 — C'est un stylo à bille ou un porte-mine ?",
+        "Très pratique aussi pour vérifier un caractère manuscrit difficile à lire : 1 ou 7, め ou ぬ, さ ou ち."
+      ]
+    },
+    {
+      "titre": "Calendrier de décembre",
+      "points": [
+        "Mardi 15 décembre : test bilan sur les leçons 1 et 2, suivi du moment convivial de fin d'année (environ 1 heure). Un rattrapage du test est possible en cas d'absence."
+      ]
+    }
+  ],
+  "mots": [
+    { "id": "haku", "jp": "はく", "fr": "more (unité de rythme)" },
+    { "id": "yoshu", "jp": "よしゅう", "fr": "préparation (d'un cours à l'avance)" },
+    { "id": "pan", "jp": "パン", "fr": "pain" },
+    { "id": "kitte", "jp": "きって", "fr": "timbre" },
+    { "id": "zasshi", "jp": "ざっし", "fr": "magazine" },
+    { "id": "byoin", "jp": "びょういん", "fr": "hôpital" },
+    { "id": "biyoin", "jp": "びよういん", "fr": "salon de coiffure" },
+    { "id": "kohi", "jp": "コーヒー", "fr": "café" },
+    { "id": "chizu", "jp": "チーズ", "fr": "fromage" },
+    { "id": "okasan", "jp": "おかあさん", "fr": "mère, maman" },
+    { "id": "okii", "jp": "おおきい", "fr": "grand" },
+    { "id": "kuruma", "jp": "くるま", "fr": "voiture" },
+    { "id": "hon", "jp": "ほん", "fr": "livre" },
+    { "id": "nihongo", "jp": "にほんご", "fr": "japonais (langue)" },
+    { "id": "konpyuta", "jp": "コンピューター", "fr": "ordinateur, informatique" },
+    { "id": "borupen", "jp": "ボールペン", "fr": "stylo à bille" },
+    { "id": "shapupenshiru", "jp": "シャープペンシル", "fr": "porte-mine" },
+    { "id": "kankokugo", "jp": "{韓国語|かんこくご}", "fr": "coréen (langue)" },
+    { "id": "omiyage", "jp": "{お土産|おみやげ}", "fr": "souvenir, cadeau rapporté de voyage" }
+  ],
+  "exercices": [
+    { "type": "qcm", "id": "petit-tsu", "question": "Comment se prononce le petit っ dans きって ?", "choix": ["« tsu »", "Une pause silencieuse d'un temps", "Il allonge la voyelle précédente"], "reponse": 1 },
+    { "type": "qcm", "id": "mores-kitte", "question": "Combien de temps (mores) compte きって ?", "choix": ["2", "3", "4"], "reponse": 1 },
+    { "type": "qcm", "id": "mores-kohi", "question": "Combien de temps (mores) compte コーヒー ?", "choix": ["2", "3", "4"], "reponse": 2 },
+    { "type": "qcm", "id": "mores-okasan", "question": "Combien de temps (mores) compte おかあさん ?", "choix": ["3", "4", "5"], "reponse": 2 },
+    { "type": "qcm", "id": "hopital", "question": "Lequel de ces mots signifie « hôpital » ?", "choix": ["びよういん", "びょういん"], "reponse": 1 },
+    { "type": "qcm", "id": "colonne-i", "question": "Après quels hiragana peut-on ajouter un petit ゃ・ゅ・ょ ?", "choix": ["Ceux de la colonne en « a » (か・さ・た…)", "Ceux de la colonne en « i » (き・し・ち…)", "Ceux de la colonne en « u » (く・す・つ…)"], "reponse": 1 },
+    { "type": "qcm", "id": "ordre-no", "question": "Comment dit-on « un livre de japonais » ?", "choix": ["ほんの にほんご", "にほんごの ほん", "にほんごは ほん"], "reponse": 1 },
+    { "type": "qcm", "id": "allongement-katakana", "question": "Comment note-t-on une voyelle longue en katakana ?", "choix": ["Avec un petit ッ", "Avec le trait ー", "En doublant le caractère"], "reponse": 1 },
+    { "type": "saisie", "id": "saisie-hopital", "question": "Écris « hôpital » en hiragana.", "reponses": ["びょういん"] },
+    { "type": "saisie", "id": "saisie-coiffure", "question": "Écris « salon de coiffure » en hiragana.", "reponses": ["びよういん"] },
+    { "type": "saisie", "id": "saisie-timbre", "question": "Écris « timbre » en hiragana.", "reponses": ["きって"] },
+    { "type": "saisie", "id": "saisie-magazine", "question": "Écris « magazine » en hiragana.", "reponses": ["ざっし"] },
+    { "type": "saisie", "id": "saisie-livre-japonais", "question": "Écris en hiragana : « un livre de japonais ».", "reponses": ["にほんごの ほん"] },
+    { "type": "saisie", "id": "saisie-livre-voitures", "question": "Écris en hiragana : « C'est un livre sur les voitures. »", "reponses": ["これは くるまの ほんです"] },
+    { "type": "tuiles", "id": "tuiles-magazine-informatique", "question": "C'est un magazine d'informatique.", "tuiles": ["これは", "コンピューターの", "ざっし", "です。"], "leurres": ["ざっしの", "コンピューター"] },
+    { "type": "tuiles", "id": "tuiles-livre-voitures", "question": "C'est un livre sur les voitures.", "tuiles": ["これは", "くるまの", "ほん", "です。"], "leurres": ["ほんの", "くるま"] },
+    { "type": "tuiles", "id": "tuiles-stylo-ou-porte-mine", "question": "C'est un stylo à bille ou un porte-mine ?", "tuiles": ["これは", "ボールペン", "ですか、", "シャープペンシル", "ですか。"], "leurres": ["です。", "の"] },
+    { "type": "transformation", "id": "m4-1", "serie": "問題 4 — choisir le bon mot", "exemple": "それは（だれ、{何|なん}、{本|ほん}）ですか。……{本|ほん}です。 → {何|なん}", "enonce": "1) ミラーさんは（どなた、{何歳|なんさい}、{何|なん}）ですか。……28{歳|さい}です。", "reponses": ["なんさい"] },
+    { "type": "transformation", "id": "m4-2", "serie": "問題 4 — choisir le bon mot", "exemple": "それは（だれ、{何|なん}、{本|ほん}）ですか。……{本|ほん}です。 → {何|なん}", "enonce": "2) ワンさんは（だれ、{先生|せんせい}、{何|なん}）ですか。……いいえ、{違|ちが}います。", "reponses": ["せんせい"] },
+    { "type": "transformation", "id": "m4-3", "serie": "問題 4 — choisir le bon mot", "exemple": "それは（だれ、{何|なん}、{本|ほん}）ですか。……{本|ほん}です。 → {何|なん}", "enonce": "3) それは（イーさん、だれ、{何|なん}）の {雑誌|ざっし}ですか。……カメラの {雑誌|ざっし}です。", "reponses": ["なん", "なに"] },
+    { "type": "transformation", "id": "m4-4", "serie": "問題 4 — choisir le bon mot", "exemple": "それは（だれ、{何|なん}、{本|ほん}）ですか。……{本|ほん}です。 → {何|なん}", "enonce": "4) これは（わたし、あなた、あの {人|ひと}）のですか。……はい、わたしのです。", "reponses": ["あなた"] },
+    { "type": "transformation", "id": "m5-1", "serie": "問題 5 — これ・それ・あれ", "exemple": "（　）は かぎです。 (Celui qui parle tient la clé.) → これ", "enonce": "1)（　）は ラジオです。 (Celui qui parle montre la radio que tient l'autre personne.)", "reponses": ["それ"] },
+    { "type": "transformation", "id": "m5-2", "serie": "問題 5 — これ・それ・あれ", "exemple": "（　）は かぎです。 (Celui qui parle tient la clé.) → これ", "enonce": "2)（　）は テレビです。 (La télévision est loin des deux personnes.)", "reponses": ["あれ"] },
+    { "type": "transformation", "id": "m5-3", "serie": "問題 5 — これ・それ・あれ", "exemple": "（　）は かぎです。 (Celui qui parle tient la clé.) → これ", "enonce": "3)（　）は {辞書|じしょ}です。 (Celui qui parle tient le dictionnaire.)", "reponses": ["これ"] },
+    { "type": "transformation", "id": "m6-1", "serie": "問題 6 — compléter la question", "exemple": "あの {人|ひと}は（　）ですか。……ミラーさんです。 → だれ", "enonce": "1) それは（　）ですか。……カメラです。", "reponses": ["なん", "なに"] },
+    { "type": "transformation", "id": "m6-2", "serie": "問題 6 — compléter la question", "exemple": "あの {人|ひと}は（　）ですか。……ミラーさんです。 → だれ", "enonce": "2) それは（　）の CDですか。……{韓国語|かんこくご}の CDです。", "reponses": ["なん", "なに"] },
+    { "type": "transformation", "id": "m6-3", "serie": "問題 6 — compléter la question", "exemple": "あの {人|ひと}は（　）ですか。……ミラーさんです。 → だれ", "enonce": "3) これは（　）の {鉛筆|えんぴつ}ですか。……{木村|きむら}さんの {鉛筆|えんぴつ}です。", "reponses": ["だれ", "どなた"] },
+    { "type": "transformation", "id": "m7-1", "serie": "問題 7 — remettre dans l'ordre", "exemple": "は／{本|ほん}／です／これ → これは {本|ほん}です。", "enonce": "1) です／それ／は／の／わたし／かぎ", "reponses": ["それは わたしの かぎです"] },
+    { "type": "transformation", "id": "m7-2", "serie": "問題 7 — remettre dans l'ordre", "exemple": "は／{本|ほん}／です／これ → これは {本|ほん}です。", "enonce": "2) の／です／ミラーさん／{辞書|じしょ}／は／この", "reponses": ["この じしょは ミラーさんのです"] },
+    { "type": "transformation", "id": "m7-3", "serie": "問題 7 — remettre dans l'ordre", "exemple": "は／{本|ほん}／です／これ → これは {本|ほん}です。", "enonce": "3) だれ／その／の／か／{傘|かさ}／です／は", "reponses": ["その かさは だれのですか"] },
+    { "type": "transformation", "id": "m7-4", "serie": "問題 7 — remettre dans l'ordre", "exemple": "は／{本|ほん}／です／これ → これは {本|ほん}です。", "enonce": "4) あれ／です／{先生|せんせい}／{机|つくえ}／の／は", "reponses": ["あれは せんせいの つくえです"] },
+    { "type": "transformation", "id": "m8-1", "serie": "問題 8 — compléter le dialogue", "exemple": "{山田|やまだ}：はい。どなたですか。 サントス：408の ＿＿。 → サントスです", "enonce": "1) サントス：これから ＿＿。どうぞ よろしく。 {山田|やまだ}：こちらこそ よろしく。", "reponses": ["おせわに なります"] },
+    { "type": "transformation", "id": "m8-2a", "serie": "問題 8 — compléter le dialogue", "exemple": "{山田|やまだ}：はい。どなたですか。 サントス：408の ＿＿。 → サントスです", "enonce": "2) サントス：あのう、これ、{お土産|おみやげ}です。＿＿。 {山田|やまだ}：えっ、{何|なん}ですか。", "reponses": ["どうぞ"] },
+    { "type": "transformation", "id": "m8-2b", "serie": "問題 8 — compléter le dialogue", "exemple": "{山田|やまだ}：はい。どなたですか。 サントス：408の ＿＿。 → サントスです", "enonce": "2) サントス：コーヒーです。 {山田|やまだ}：＿＿。", "reponses": ["どうも ありがとう ございます", "ありがとう ございます", "どうも ありがとう", "どうも"] }
+  ],
+  "prochainCours": {
+    "annonce": [
+      "Exercices d'écoute des pages 18, 19 et 20, faits ensemble en classe.",
+      "La particule の pour exprimer la possession : [Personne] の [Objet]."
+    ],
+    "devoirs": [
+      { "texte": "Manuel : exercice n° 4 de la page 20 et page 21. Certains points n'ont pas encore été vus en cours : les faire à titre de préparation (yoshū).", "activites": ["exercices"] },
+      "Écriture : s'entraîner sur les sons contractés (きゃ・しゅ・ちょ, etc.) et le petit っ (fiches distribuées)."
+    ]
+  }
+}

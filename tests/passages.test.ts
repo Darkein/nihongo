@@ -1,7 +1,10 @@
 import { expect, test } from 'vitest'
-import { cartesDe, derniere, lessonParId } from '../src/content/lessons.ts'
+import { cartesDe, lessonParId, lessons } from '../src/content/lessons.ts'
 import { cocherDevoirsFinis } from '../src/srs/avancement.ts'
 import { importer, progression } from '../src/srs/store.ts'
+
+// La dernière leçon qui introduit des kana : une fois tous les kana vus, les leçons n'en ont plus.
+const derniere = lessons.findLast((l) => l.kana.length)!
 
 const sauvegarde = (extra: object) => {
   const kana = cartesDe(derniere).filter((c) => c.categorie === 'kana')
