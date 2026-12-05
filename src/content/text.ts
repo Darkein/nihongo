@@ -35,15 +35,20 @@ export function allonger(s: string): string {
   return sortie
 }
 
+// Le rōmaji Hepburn note la voyelle longue d'un macron (kōhī), certains d'un accent circonflexe.
+const LONGUES: Record<string, string> = { ā: 'aa', ī: 'ii', ū: 'uu', ē: 'ee', ō: 'oo', â: 'aa', î: 'ii', û: 'uu', ê: 'ee', ô: 'oo' }
+export const sansMacrons = (s: string) => s.replace(/[āīūēōâîûêô]/gi, (v) => LONGUES[v.toLowerCase()])
+
 export function normaliser(s: string): string {
-  return allonger(toHiragana(lecture(s), { convertLongVowelMark: false }))
+  return allonger(toHiragana(sansMacrons(lecture(s)), { convertLongVowelMark: false }))
     .replace(PONCTUATION, '')
     .replace(/ではありません/g, 'じゃありません')
     .toLowerCase()
 }
 
 export function normaliserRomaji(s: string): string {
-  return toRomaji(toHiragana(s.toLowerCase().replace(/dzu/g, 'zu'))).replace(/[\s.]/g, '')
+  const kana = toHiragana(sansMacrons(s.toLowerCase()).replace(/dzu/g, 'zu'), { convertLongVowelMark: false })
+  return toRomaji(allonger(kana)).replace(/[\s.]/g, '')
 }
 
 // On tape ce qu'on entend : les particules は et を s'acceptent aussi en « wa » (わ) et « o » (お).

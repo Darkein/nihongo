@@ -74,7 +74,21 @@ test('la voyelle longue ー se tape aussi en doublant la voyelle', () => {
   expect(estJuste('koohii', ['コーヒー'])).toBe(true)
   expect(estJuste('kyuu', ['キュー'])).toBe(true)
   expect(estJuste('koohi', ['コーヒー'])).toBe(false)
+  expect(estJuste('kouhii', ['コーヒー'])).toBe(false)
   expect(corrigerSaisie('みらあさんわ', ['ミラーさんは かいしゃいんです。'])).toBe('みらーさんは')
   expect(corrigerSaisie('こおひい', ['コーヒー'])).toBe('こーひー')
   expect(corrigerSaisie('おかあさん', ['おかあさん'])).toBe('おかあさん')
+})
+
+test('la voyelle longue se note aussi avec un macron ou un circonflexe', () => {
+  expect(estJuste('kōhī', ['コーヒー'])).toBe(true)
+  expect(estJuste('kôhî', ['コーヒー'])).toBe(true)
+  expect(estJuste('okāsan', ['おかあさん'])).toBe(true)
+})
+
+test('en rōmaji, la voyelle longue ー se lit en doublant la voyelle', () => {
+  expect(estJuste('koohii', ['コーヒー'], 'romaji')).toBe(true)
+  expect(estJuste('kōhī', ['コーヒー'], 'romaji')).toBe(true)
+  expect(estJuste('kouhii', ['コーヒー'], 'romaji')).toBe(false)
+  expect(estJuste('okaasan', ['おかあさん'], 'romaji')).toBe(true)
 })
