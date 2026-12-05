@@ -23,16 +23,23 @@ const juste = ref<boolean>()
 
 onMounted(() => {
   if (enKana) bind(champ.value!, { IMEMode: true })
-  champ.value!.focus()
+  champ.value!.focus({ preventScroll: true })
   if (props.mode === 'ecouter') parler(lecture)
 })
 onBeforeUnmount(() => {
   if (enKana) unbind(champ.value!)
 })
 
+// Réponse vérifiée : le champ ne bouge plus. Pas de readonly, qui ferait fermer le clavier mobile avant la question suivante.
+let fige = ''
+function figer() {
+  if (juste.value !== undefined) champ.value!.value = fige
+}
+
 function valider() {
   if (juste.value !== undefined) return emit('fini', juste.value)
-  const saisie = champ.value!.value.trim()
+  fige = champ.value!.value
+  const saisie = fige.trim()
   if (!saisie) return
   juste.value = enKana ? estJuste(saisie, lectures(parties), 'kana') : lireChiffres(saisie) === props.n
 }
@@ -66,7 +73,9 @@ function valider() {
       class="saisie"
       type="text"
       :inputmode="enKana ? 'text' : 'numeric'"
-      :readonly="juste !== undefined"
+      enterkeyhint="go"
+      :aria-readonly="juste !== undefined"
+      @input="figer"
       :placeholder="enKana ? 'tape en rōmaji → かな' : 'en chiffres'"
       aria-label="Ta réponse"
       autocomplete="off"

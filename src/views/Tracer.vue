@@ -26,8 +26,12 @@ function fini(juste: boolean, erreurs: number) {
       <button class="fermer" type="button" aria-label="Retour" @click="$router.back()">✕</button>
       <span class="ou-titre">Tracé libre</span>
     </header>
-    <section class="exercice">
-      <Trace ref="trace" :key="tour" :kana="kana" :contour="contour" libre @fini="fini" />
+    <div class="zone-exercice">
+      <section class="exercice">
+        <Trace ref="trace" :key="tour" :kana="kana" :contour="contour" libre @fini="fini" />
+      </section>
+    </div>
+    <footer class="pied-session">
       <div class="barre-action" :class="dernier ? (dernier.juste ? 'juste' : 'faux') : ''">
         <div class="retour-reponse" role="status">
           <span class="marque" aria-hidden="true">{{ dernier ? (dernier.juste ? '✓' : '✕') : '' }}</span>
@@ -42,6 +46,6 @@ function fini(juste: boolean, erreurs: number) {
           <button type="button" :disabled="!!dernier" @click="trace?.montrer()">Montrer le tracé</button>
         </div>
       </div>
-    </section>
+    </footer>
   </div>
 </template>

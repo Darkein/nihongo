@@ -10,7 +10,8 @@ const retournee = ref(false)
 </script>
 
 <template>
-  <div class="carte" :class="{ voilee: !retournee }">
+  <!-- Toucher la carte la retourne : le doigt n'a pas à chercher le bouton. -->
+  <div class="carte" :class="{ voilee: !retournee }" @click="retournee = true">
     <p class="recto" :class="{ grand: rectoJp }"><JpText :texte="recto" :romaji="rectoJp" /></p>
     <p class="verso" :class="{ grand: versoJp }"><JpText :texte="verso" :romaji="versoJp" /></p>
   </div>

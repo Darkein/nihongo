@@ -796,17 +796,88 @@ button:disabled {
   --doux: light-dark(#2b2b2b, #b4b0a6);
   --trait: light-dark(#c9c9c9, #4a4844);
   --faux: light-dark(#a11238, #ff8fa3);
-  min-height: 100dvh;
-  padding: max(12px, env(safe-area-inset-top)) 16px max(24px, env(safe-area-inset-bottom));
+  /* Calé sur la zone visible (clavier déduit, voir src/ecran.ts) : la page elle-même ne défile jamais. */
+  position: fixed;
+  inset: var(--visible-haut, 0) 0 auto;
+  height: var(--visible-hauteur, 100dvh);
+  padding: max(12px, env(safe-area-inset-top)) 16px max(16px, env(safe-area-inset-bottom));
   display: flex;
   flex-direction: column;
   background: light-dark(var(--teinte), var(--fond));
   border-top: 8px solid light-dark(transparent, var(--teinte));
 }
-.session > * {
+.session > *,
+.zone-exercice > * {
   width: 100%;
   max-width: 34rem;
   margin-inline: auto;
+}
+.session > .zone-exercice {
+  width: auto;
+  max-width: none;
+}
+/* Seul le contenu de la question défile ; la barre d'action reste dans le pied, toujours à portée du pouce. */
+.zone-exercice {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  margin-inline: -16px;
+  padding: 0 16px 16px;
+}
+.pied-session {
+  flex: none;
+  padding-top: 8px;
+}
+.pied-session:empty {
+  display: none;
+}
+:root.plein-ecran,
+:root.plein-ecran body {
+  overflow: hidden;
+  overscroll-behavior: none;
+}
+/* Relais invisible qui garde le clavier ouvert entre deux questions. 16px : sinon iOS zoome. */
+.garde-clavier {
+  position: fixed;
+  top: var(--visible-haut, 0);
+  left: 0;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  border: 0;
+  font-size: 16px;
+  opacity: 0;
+  pointer-events: none;
+}
+/* Clavier ouvert : peu de hauteur, on resserre tout pour garder question, champ et bouton visibles. */
+:root.clavier .session {
+  padding-bottom: 8px;
+}
+:root.clavier .session .ou,
+:root.clavier .session .reprise,
+:root.clavier .barre-action .aide,
+:root.clavier .barre-action:not(.juste, .faux) .retour-reponse {
+  display: none;
+}
+:root.clavier .exercice {
+  gap: 8px;
+  padding-top: 8px;
+}
+:root.clavier .carte {
+  min-height: 0;
+  padding: 8px;
+}
+:root.clavier .carte.grand {
+  font-size: 3rem;
+}
+:root.clavier .correction {
+  min-height: 0;
+}
+:root.clavier .actions {
+  margin-top: 8px;
 }
 .session .jauge i {
   background: light-dark(#111111, var(--teinte));
@@ -850,13 +921,13 @@ button:disabled {
   display: flex;
   justify-content: space-between;
   gap: 12px;
-  margin: 8px 0 4px;
+  margin-block: 8px 4px;
 }
 .reprise {
   margin-top: 4px;
 }
 .exercice {
-  flex: 1;
+  flex: none;
   display: flex;
   flex-direction: column;
   gap: 14px;
@@ -918,6 +989,9 @@ button:disabled {
   font-size: 1.5rem;
   font-weight: 800;
 }
+.carte.voilee {
+  cursor: pointer;
+}
 .voilee .verso,
 .voilee .recto .romaji {
   visibility: hidden;
@@ -941,6 +1015,26 @@ button:disabled {
   color: var(--faux);
   border-color: var(--faux);
   text-decoration: line-through;
+}
+.choix .ecarte {
+  opacity: 0.5;
+}
+/* Bonne réponse : le bouton se remplit jusqu'au passage automatique à la suite. */
+.primaire.auto {
+  background-image: linear-gradient(light-dark(#ffffff40, #00000038), light-dark(#ffffff40, #00000038));
+  background-repeat: no-repeat;
+  background-size: 0 100%;
+  animation: remplir var(--auto) linear forwards;
+}
+@keyframes remplir {
+  to {
+    background-size: 100% 100%;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .primaire.auto {
+    animation: none;
+  }
 }
 /* Compter */
 .activites a.pas-vu .pastille {
@@ -1238,9 +1332,8 @@ h2 + .sous-titre {
   background: var(--jaune-marque);
 }
 
-/* Barre d'action : en bas de l'écran, à hauteur constante. Pas collante : sur petit écran ou clavier ouvert, elle recouvrait la question et faisait trembler la page. */
+/* Barre d'action : dans le pied de l'écran d'exercice, hors de la zone qui défile, à hauteur constante. */
 .barre-action {
-  margin-top: auto;
   padding: 12px 14px 14px;
   background: var(--papier);
   border: var(--trait-epais);
@@ -1314,6 +1407,8 @@ h2 + .sous-titre {
 /* Fin de session */
 .bilan {
   flex: 1;
+  min-height: 0;
+  overflow-y: auto;
   display: flex;
   flex-direction: column;
   justify-content: center;
