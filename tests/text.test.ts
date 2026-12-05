@@ -46,3 +46,13 @@ test('le rōmaji lit la particule は « wa » sans toucher aux mots', () => {
   expect(romaji('こんにちは')).toBe('konnichiwa')
   expect(romaji('はな')).toBe('hana')
 })
+
+test('les particules は et を peuvent se taper comme elles se prononcent', () => {
+  const reponses = ['わたしは フランス{人|じん}です。']
+  expect(estJuste('わたしわふらんすじんです', reponses)).toBe(true)
+  expect(estJuste('watashiwa furansujindesu', reponses)).toBe(true)
+  expect(estJuste('watashihafuransujindesu', reponses)).toBe(true)
+  expect(estJuste('watashiwa furansujindesu', reponses, 'romaji')).toBe(true)
+  expect(estJuste('ほんおよみます', ['ほんを よみます'])).toBe(true)
+  expect(estJuste('わな', ['はな'])).toBe(false)
+})

@@ -36,8 +36,11 @@ export function normaliserRomaji(s: string): string {
   return toRomaji(toHiragana(s.toLowerCase().replace(/dzu/g, 'zu'))).replace(/[\s.]/g, '')
 }
 
+// On tape ce qu'on entend : les particules は et を s'acceptent aussi en « wa » (わ) et « o » (お).
+const commeOnLEntend = (r: string) => aDire(r).replace(/を/g, 'お')
+
 export function estJuste(saisie: string, reponses: string[], attendu: 'kana' | 'romaji' = 'kana'): boolean {
   const n = attendu === 'romaji' ? normaliserRomaji : normaliser
   const s = n(saisie)
-  return s !== '' && reponses.some((r) => n(r) === s)
+  return s !== '' && reponses.some((r) => n(r) === s || n(commeOnLEntend(r)) === s)
 }

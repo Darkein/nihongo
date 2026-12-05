@@ -63,7 +63,7 @@ function valider() {
     @action="valider"
   >
     <template #aide>
-      {{ enRomaji ? 'Tape la lecture en lettres latines.' : 'は se tape « ha », ー se tape « - ».' }}
+      {{ enRomaji ? 'Tape la lecture en lettres latines.' : 'La particule は se tape « wa » ou « ha », ー se tape « - ».' }}
     </template>
     <template v-if="enRomaji">{{ romaji(exercice.reponses[0]) }}</template>
     <JpText v-else :texte="exercice.reponses[0]" romaji />
