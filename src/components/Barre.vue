@@ -3,8 +3,7 @@ import { inject, nextTick, ref, watch } from 'vue'
 import { PIED } from '../ecran'
 import Son from './Son.vue'
 
-// auto : durée (ms) avant le passage automatique à la suite, montrée par le bouton qui se remplit.
-const props = withDefaults(defineProps<{ juste?: boolean; libelle: string; inactif?: boolean; audio?: string; auto?: number }>(), {
+const props = withDefaults(defineProps<{ juste?: boolean; libelle: string; inactif?: boolean; audio?: string }>(), {
   juste: undefined,
 })
 defineEmits<{ action: [] }>()
@@ -37,18 +36,7 @@ watch(
       <div class="actions">
         <slot name="secondaire" />
         <!-- Garder le focus dans le champ : sinon, clavier mobile ouvert, le premier appui ne fait que le fermer et la page bouge sous le doigt. -->
-        <button
-          ref="bouton"
-          class="primaire"
-          :class="{ auto }"
-          :style="auto ? { '--auto': `${auto}ms` } : undefined"
-          type="button"
-          :disabled="inactif"
-          @pointerdown.prevent
-          @click="$emit('action')"
-        >
-          {{ libelle }}
-        </button>
+        <button ref="bouton" class="primaire" type="button" :disabled="inactif" @pointerdown.prevent @click="$emit('action')">{{ libelle }}</button>
       </div>
     </div>
   </Teleport>

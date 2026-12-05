@@ -1019,23 +1019,6 @@ button:disabled {
 .choix .ecarte {
   opacity: 0.5;
 }
-/* Bonne réponse : le bouton se remplit jusqu'au passage automatique à la suite. */
-.primaire.auto {
-  background-image: linear-gradient(light-dark(#ffffff40, #00000038), light-dark(#ffffff40, #00000038));
-  background-repeat: no-repeat;
-  background-size: 0 100%;
-  animation: remplir var(--auto) linear forwards;
-}
-@keyframes remplir {
-  to {
-    background-size: 100% 100%;
-  }
-}
-@media (prefers-reduced-motion: reduce) {
-  .primaire.auto {
-    animation: none;
-  }
-}
 /* Compter */
 .activites a.pas-vu .pastille {
   background: none;
