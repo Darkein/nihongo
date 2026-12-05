@@ -2,7 +2,7 @@
 import { onBeforeUnmount, onMounted, ref } from 'vue'
 import { bind, unbind } from 'wanakana'
 import type { Exercice, Fiche } from '../content/schema'
-import { estJuste, romaji } from '../content/text'
+import { corrigerSaisie, estJuste, romaji, sansMacrons } from '../content/text'
 import Barre from './Barre.vue'
 import Fiches from './Fiches.vue'
 import JpText from './JpText.vue'
@@ -14,12 +14,33 @@ const enRomaji = props.exercice.type === 'saisie' && props.exercice.attendu === 
 const champ = ref<HTMLInputElement>()
 const juste = ref<boolean>()
 
+function remplacer(c: HTMLInputElement, valeur: string) {
+  if (valeur === c.value) return
+  const decalage = valeur.length - c.value.length
+  const [debut, fin] = [c.selectionStart ?? 0, c.selectionEnd ?? 0]
+  c.value = valeur
+  c.setSelectionRange(debut + decalage, fin + decalage)
+}
+// Avant wanakana : « nō » devient « noo », que wanakana convertit en のお.
+const macrons = () => remplacer(champ.value!, sansMacrons(champ.value!.value))
+// Après wanakana : わ tapé « wa » devient は là où la réponse attend la particule,
+// « miraa » devient みらー là où elle attend une voyelle longue.
+const corriger = () => remplacer(champ.value!, corrigerSaisie(champ.value!.value, props.exercice.reponses))
+
 onMounted(() => {
-  if (!enRomaji) bind(champ.value!, { IMEMode: true })
+  if (!enRomaji) {
+    champ.value!.addEventListener('input', macrons)
+    bind(champ.value!, { IMEMode: true })
+    champ.value!.addEventListener('input', corriger)
+  }
   champ.value!.focus()
 })
 onBeforeUnmount(() => {
-  if (!enRomaji) unbind(champ.value!)
+  if (!enRomaji) {
+    champ.value!.removeEventListener('input', macrons)
+    champ.value!.removeEventListener('input', corriger)
+    unbind(champ.value!)
+  }
 })
 
 function valider() {
@@ -62,9 +83,7 @@ function valider() {
     :audio="juste !== undefined && (!enRomaji || grand) ? exercice.reponses[0] : undefined"
     @action="valider"
   >
-    <template #aide>
-      {{ enRomaji ? 'Tape la lecture en lettres latines.' : 'は se tape « ha », ー se tape « - ».' }}
-    </template>
+    <template v-if="enRomaji" #aide>Tape la lecture en lettres latines.</template>
     <template v-if="enRomaji">{{ romaji(exercice.reponses[0]) }}</template>
     <JpText v-else :texte="exercice.reponses[0]" romaji />
   </Barre>

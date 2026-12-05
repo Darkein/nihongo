@@ -1,5 +1,5 @@
 import { expect, test } from 'vitest'
-import { aDire, estJuste, lecture, romaji, segments } from '../src/content/text.ts'
+import { aDire, corrigerSaisie, estJuste, lecture, romaji, segments } from '../src/content/text.ts'
 
 test('le balisage furigana se découpe en segments', () => {
   expect(segments('ミラーさんは {会社員|かいしゃいん}です')).toEqual([
@@ -45,4 +45,50 @@ test('le rōmaji lit la particule は « wa » sans toucher aux mots', () => {
   expect(romaji('わたしは がくせいです。')).toBe('watashiwa gakuseidesu.')
   expect(romaji('こんにちは')).toBe('konnichiwa')
   expect(romaji('はな')).toBe('hana')
+})
+
+test('les particules は et を peuvent se taper comme elles se prononcent', () => {
+  const reponses = ['わたしは フランス{人|じん}です。']
+  expect(estJuste('わたしわふらんすじんです', reponses)).toBe(true)
+  expect(estJuste('watashiwa furansujindesu', reponses)).toBe(true)
+  expect(estJuste('watashihafuransujindesu', reponses)).toBe(true)
+  expect(estJuste('watashiwa furansujindesu', reponses, 'romaji')).toBe(true)
+  expect(estJuste('ほんおよみます', ['ほんを よみます'])).toBe(true)
+  expect(estJuste('わな', ['はな'])).toBe(false)
+})
+
+test('la saisie réécrit わ et お en particules は et を quand la réponse les attend', () => {
+  const reponses = ['わたしは フランス{人|じん}です。']
+  expect(corrigerSaisie('わたしわ', reponses)).toBe('わたしは')
+  expect(corrigerSaisie('わたしわ ふらんすじんです', reponses)).toBe('わたしは ふらんすじんです')
+  expect(corrigerSaisie('わ', reponses)).toBe('わ')
+  expect(corrigerSaisie('あなたわ', reponses)).toBe('あなたわ')
+  expect(corrigerSaisie('ほんお', ['ほんを よみます'])).toBe('ほんを')
+  expect(corrigerSaisie('こんにちわ', ['こんにちは'])).toBe('こんにちは')
+  expect(corrigerSaisie('わたし', ['わたしは がくせいです'])).toBe('わたし')
+  expect(corrigerSaisie('w', reponses)).toBe('w')
+})
+
+test('la voyelle longue ー se tape aussi en doublant la voyelle', () => {
+  expect(estJuste('miraasanwa kaishaindesu', ['ミラーさんは かいしゃいんです。'])).toBe(true)
+  expect(estJuste('koohii', ['コーヒー'])).toBe(true)
+  expect(estJuste('kyuu', ['キュー'])).toBe(true)
+  expect(estJuste('koohi', ['コーヒー'])).toBe(false)
+  expect(estJuste('kouhii', ['コーヒー'])).toBe(false)
+  expect(corrigerSaisie('みらあさんわ', ['ミラーさんは かいしゃいんです。'])).toBe('みらーさんは')
+  expect(corrigerSaisie('こおひい', ['コーヒー'])).toBe('こーひー')
+  expect(corrigerSaisie('おかあさん', ['おかあさん'])).toBe('おかあさん')
+})
+
+test('la voyelle longue se note aussi avec un macron ou un circonflexe', () => {
+  expect(estJuste('kōhī', ['コーヒー'])).toBe(true)
+  expect(estJuste('kôhî', ['コーヒー'])).toBe(true)
+  expect(estJuste('okāsan', ['おかあさん'])).toBe(true)
+})
+
+test('en rōmaji, la voyelle longue ー se lit en doublant la voyelle', () => {
+  expect(estJuste('koohii', ['コーヒー'], 'romaji')).toBe(true)
+  expect(estJuste('kōhī', ['コーヒー'], 'romaji')).toBe(true)
+  expect(estJuste('kouhii', ['コーヒー'], 'romaji')).toBe(false)
+  expect(estJuste('okaasan', ['おかあさん'], 'romaji')).toBe(true)
 })
