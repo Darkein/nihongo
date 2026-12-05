@@ -68,7 +68,6 @@ const aller = (id: string) => router.replace(`/compter?niveau=${id}&mode=${mode}
         <p class="ou">
           <span>{{ niveau.nom }}, {{ nomMode.toLowerCase() }}</span>
           <span v-if="question.reprise">Deuxième essai</span>
-          <span v-else>{{ justes }} juste{{ justes > 1 ? 's' : '' }}</span>
         </p>
         <section :key="index" class="exercice">
           <Nombre :n="question.n" :niveau="niveau" :mode="mode" @fini="fini" />

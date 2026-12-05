@@ -132,7 +132,6 @@ function recommencer() {
       <div ref="defile" class="zone-exercice">
         <p class="ou">
           <span>{{ etiquette }}</span>
-          <span>{{ justes }} juste{{ justes > 1 ? 's' : '' }} sur {{ index }}</span>
         </p>
         <p v-if="repriseA && index + 1 === repriseA" class="reprise">
           Reprise à la question {{ repriseA }}. <button type="button" class="lien" @click="recommencer">Recommencer</button>
