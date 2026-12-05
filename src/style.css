@@ -1013,6 +1013,52 @@ input.saisie {
   border: var(--trait-epais);
   border-radius: 20px;
   touch-action: none;
+  position: relative;
+}
+
+/* Ordre et sens des traits, en mode facile. Le tracé passe au travers. */
+.trace .guide {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+.trace .guide path {
+  fill: none;
+  stroke: color-mix(in srgb, var(--encre) 35%, transparent);
+  stroke-width: 2;
+  stroke-dasharray: 5 4;
+  stroke-linecap: round;
+}
+.trace .guide .pointe path {
+  fill: color-mix(in srgb, var(--encre) 35%, transparent);
+  stroke: none;
+}
+#fleche-courant path {
+  fill: var(--accent);
+}
+.trace .guide circle {
+  fill: var(--papier);
+  stroke: color-mix(in srgb, var(--encre) 35%, transparent);
+  stroke-width: 1.5;
+}
+.trace .guide text {
+  fill: var(--encre);
+  font: 600 12px/1 var(--police, sans-serif);
+  text-anchor: middle;
+  dominant-baseline: central;
+  opacity: 0.6;
+}
+.trace .guide .courant path {
+  stroke: var(--accent);
+  stroke-dasharray: none;
+}
+.trace .guide .courant circle {
+  fill: var(--accent);
+  stroke: var(--accent);
+}
+.trace .guide .courant text {
+  fill: var(--papier);
+  opacity: 1;
 }
 .fiches {
   background: var(--papier);
