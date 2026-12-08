@@ -954,6 +954,15 @@ button:disabled {
 .exemple {
   font-size: 15px;
 }
+.consigne,
+.traduction {
+  font-size: 15px;
+  color: var(--doux);
+}
+.traduction {
+  margin-top: -8px;
+  font-style: italic;
+}
 .carte {
   min-height: 15rem;
   display: flex;

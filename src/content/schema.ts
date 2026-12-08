@@ -25,8 +25,13 @@ const Transformation = z.strictObject({
   type: z.literal('transformation'),
   id: slug,
   serie: texte,
+  // Ce qu'il faut faire, en français : la consigne du manuel est en japonais.
+  consigne: texte.optional(),
   exemple: texte,
+  traductionExemple: texte.optional(),
   enonce: texte,
+  // L'énoncé en français, sans donner la réponse (choix et trous gardés).
+  traduction: texte.optional(),
   reponses: z.array(texte).min(1),
 })
 
