@@ -59,9 +59,12 @@ function valider() {
 <template>
   <template v-if="exercice.type === 'transformation'">
     <p class="serie">{{ exercice.serie }}</p>
+    <p v-if="exercice.consigne" class="consigne"><JpText :texte="exercice.consigne" /></p>
     <Fiches v-if="fiches" :fiches="fiches" />
     <p class="exemple">Exemple : <JpText :texte="exercice.exemple" /></p>
+    <p v-if="exercice.traductionExemple" class="traduction">{{ exercice.traductionExemple }}</p>
     <p class="question"><JpText :texte="exercice.enonce" /> →</p>
+    <p v-if="exercice.traduction" class="traduction">{{ exercice.traduction }}</p>
   </template>
   <template v-else-if="grand">
     <p class="serie">Écris la prononciation en rōmaji</p>
